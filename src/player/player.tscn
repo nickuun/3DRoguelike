@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://u0cjcdd5prj4"]
+
+[ext_resource type="Script" uid="uid://bxo8g3srprttv" path="res://src/player/player.gd" id="1_4anbu"]
+[ext_resource type="PackedScene" uid="uid://crruydoo6m8vk" path="res://assets/models/temp/Wolf.glb" id="4_244u8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qnmj6"]
+radius = 0.35
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="PlayerMaterial"]
+albedo_color = Color(0.51, 0.78, 0.72, 1)
+roughness = 0.35
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4anbu"]
+radius = 0.35
+height = 1.4
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_4anbu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_qnmj6")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visual"]
+visible = false
+material_override = SubResource("PlayerMaterial")
+mesh = SubResource("CapsuleMesh_4anbu")
+
+[node name="Wolf" parent="Visual" instance=ExtResource("4_244u8")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.008162737, -0.64154917, 0.027936801)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+spring_length = 3.5
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.98162717, 0.190809, 0, -0.190809, 0.98162717, 0, 1.657, 3.229)
+fov = 97.5

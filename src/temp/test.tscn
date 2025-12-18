@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://khleh0v4bdvt"]
+
+[ext_resource type="PackedScene" uid="uid://crruydoo6m8vk" path="res://assets/models/temp/Wolf.glb" id="1_5gpms"]
+
+[node name="test" type="Node3D"]
+
+[node name="Wolf2" parent="." instance=ExtResource("1_5gpms")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.06773665, 0, 0.99770325, 0, 1, 0, -0.99770325, 0, 0.06773665, 3.7249522, 0.775378, 0.72988844)

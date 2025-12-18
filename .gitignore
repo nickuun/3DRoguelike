@@ -1,0 +1,20 @@
+# Godot 4
+.godot/
+
+# Mono / C# (if you use it)
+.mono/
+data_*/
+
+# Imports
+*.import
+
+# Exports
+export/
+exports/
+
+# Logs / temp
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db

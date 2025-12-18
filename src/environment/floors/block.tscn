@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://di42si0ioh20m"]
+
+[ext_resource type="Shader" uid="uid://be077fdr2n1ui" path="res://src/shaders/test/gridlines.gdshader" id="1_p8buw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j52hd"]
+render_priority = 0
+shader = ExtResource("1_p8buw")
+shader_parameter/world_uv = true
+shader_parameter/object_uv = false
+shader_parameter/object_uv_scale = Vector2(1, 1)
+shader_parameter/preset_color = 0
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/metalic = 0.25
+shader_parameter/roughness = 0.75
+shader_parameter/grid_scale = 1.0
+shader_parameter/grid_width = 0.02999999932944
+shader_parameter/grid_color = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/inside_scale = 1.0
+shader_parameter/inside_width = 0.01
+shader_parameter/inside_color = Color(0.4, 0.4, 0.4, 1)
+shader_parameter/checkered = true
+shader_parameter/sub_checkered_grid = false
+shader_parameter/checkered_color = Color(0.25, 0.25, 0.25, 1)
+shader_parameter/checkered_blend_color = 0.1
+shader_parameter/use_inside_uv = false
+shader_parameter/use_albedo_color = false
+shader_parameter/albedo_alpha = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_6jyjt"]
+material = SubResource("ShaderMaterial_j52hd")
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p8buw"]
+size = Vector3(20, 1, 20)
+
+[node name="Block" type="StaticBody3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6jyjt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_p8buw")

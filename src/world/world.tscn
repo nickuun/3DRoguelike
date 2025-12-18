@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://nyeobh6v2gh"]
+
+[ext_resource type="Script" uid="uid://dtj0qltpqj2pg" path="res://src/world/world.gd" id="1_bsf3i"]
+[ext_resource type="PackedScene" uid="uid://u0cjcdd5prj4" path="res://src/player/player.tscn" id="1_m7l81"]
+[ext_resource type="PackedScene" uid="uid://di42si0ioh20m" path="res://src/environment/floors/block.tscn" id="3_jte2u"]
+[ext_resource type="PackedScene" uid="uid://b4fc6ifrkat5f" path="res://assets/models/temp/tree/mesh.glb" id="8_jsigt"]
+[ext_resource type="PackedScene" uid="uid://bbdqmesuw8u5u" path="res://assets/models/temp/slime/slime (1).glb" id="14_a20vb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_day"]
+sky_top_color = Color(0.2, 0.55, 1, 1)
+sky_horizon_color = Color(0.64, 0.82, 1, 1)
+ground_bottom_color = Color(0.18, 0.18, 0.2, 1)
+ground_horizon_color = Color(0.38, 0.44, 0.5, 1)
+
+[sub_resource type="Sky" id="Sky_day"]
+sky_material = SubResource("ProceduralSkyMaterial_day")
+
+[sub_resource type="Environment" id="Environment_m7l81"]
+background_mode = 2
+sky = SubResource("Sky_day")
+ambient_light_source = 2
+ambient_light_color = Color(0.8827551, 0.72859603, 0.6343802, 1)
+ambient_light_sky_contribution = 0.65
+ambient_light_energy = 0.5
+tonemap_exposure = 1.15
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 0.45
+ssao_power = 1.1
+ssao_horizon = 0.16
+ssao_sharpness = 0.85
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_bsf3i")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_m7l81")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7850522, 0.50260943, -0.36204517, 0.4927392, -0.15252328, 0.8567059, 0.37536803, -0.85095274, -0.3673941, -0.2237463, 0, 0)
+light_energy = 1.707
+light_indirect_energy = 0.45
+shadow_enabled = true
+shadow_blur = 4.0
+
+[node name="Player" parent="." instance=ExtResource("1_m7l81")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9433126, 0)
+
+[node name="Group-Environment" type="Node3D" parent="."]
+
+[node name="Block" parent="Group-Environment" instance=ExtResource("3_jte2u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7674505)
+
+[node name="slime (1)" parent="." instance=ExtResource("14_a20vb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7875121, 0.5, -2.0899906)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+
+[node name="mesh" parent="." instance=ExtResource("8_jsigt")]
+transform = Transform3D(5, 0, 0, 0, 4.8811016, -1.083902, 0, 1.083902, 4.8811016, -3.3410978, 1.5259967, 0.9563209)
