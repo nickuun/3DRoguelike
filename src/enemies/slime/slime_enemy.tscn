@@ -1,29 +1,35 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=6 format=3 uid="uid://ciegc2i61ytu3"]
 
-[ext_resource type="Script" path="res://src/enemies/slime/slime_enemy.gd" id="1_c63qr"]
-[ext_resource type="PackedScene" path="res://assets/models/temp/slime/slime (1).glb" id="2_hj0c1"]
-[ext_resource type="Script" path="res://src/enemies/base_enemy/enemy_state_idle.gd" id="3_5ywtq"]
-[ext_resource type="Script" path="res://src/enemies/base_enemy/enemy_state_chase.gd" id="4_aeeh0"]
+[ext_resource type="Script" uid="uid://cowg1shprmufj" path="res://src/enemies/slime/slime_enemy.gd" id="1_c63qr"]
+[ext_resource type="PackedScene" uid="uid://bbdqmesuw8u5u" path="res://assets/models/temp/slime/slime (1).glb" id="2_hj0c1"]
+[ext_resource type="Script" uid="uid://csvq6jrrhxugg" path="res://src/enemies/base_enemy/enemy_state_idle.gd" id="3_5ywtq"]
+[ext_resource type="Script" uid="uid://cqvlfcsm5u60h" path="res://src/enemies/base_enemy/enemy_state_chase.gd" id="4_aeeh0"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_slime"]
-radius = 0.5
-height = 1.2
+radius = 0.34638673
+height = 0.69277346
 
-[node name="SlimeEnemy" type="CharacterBody3D"]
+[node name="SlimeEnemy" type="CharacterBody3D" groups=["enemy"]]
 script = ExtResource("1_c63qr")
 visual_turn_speed = 9.0
 floor_snap_len = 0.55
 nav_desired_distance = 0.35
 nav_target_distance = 0.85
-floor_stop_on_slope = true
+flip_180 = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2536133, 0)
 shape = SubResource("CapsuleShape3D_slime")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
-radius = 0.5
+radius = 0.45
+height = 1.1
 path_desired_distance = 0.35
 target_desired_distance = 0.85
+neighbor_dist = 2.5
+max_neighbors = 8
+time_horizon = 1.0
+avoidance_enabled = true
 
 [node name="States" type="Node" parent="."]
 

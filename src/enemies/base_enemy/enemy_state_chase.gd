@@ -33,6 +33,10 @@ func physics_update(enemy: BaseEnemy, dt: float) -> void:
 
 	if dir.length() > 0.05 and not enemy.is_hugging_target():
 		dir = dir.normalized()
+		var separation := enemy.separation_push()
+		if separation.length() > 0.001:
+			var combined := (dir + separation).normalized()
+			dir = combined
 		enemy.move_horizontally(dir, dt)
 		enemy.face_direction(dir, dt)
 	else:

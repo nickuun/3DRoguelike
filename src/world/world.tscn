@@ -1,10 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://nyeobh6v2gh"]
+[gd_scene load_steps=12 format=3 uid="uid://nyeobh6v2gh"]
 
 [ext_resource type="Script" uid="uid://dtj0qltpqj2pg" path="res://src/world/world.gd" id="1_bsf3i"]
 [ext_resource type="PackedScene" uid="uid://u0cjcdd5prj4" path="res://src/player/player.tscn" id="1_m7l81"]
 [ext_resource type="PackedScene" uid="uid://di42si0ioh20m" path="res://src/environment/floors/block.tscn" id="3_jte2u"]
 [ext_resource type="PackedScene" uid="uid://b4fc6ifrkat5f" path="res://assets/models/temp/tree/mesh.glb" id="8_jsigt"]
-[ext_resource type="PackedScene" path="res://src/enemies/slime/slime_enemy.tscn" id="9_50bje"]
+[ext_resource type="PackedScene" uid="uid://ciegc2i61ytu3" path="res://src/enemies/slime/slime_enemy.tscn" id="9_50bje"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_day"]
 sky_top_color = Color(0.2, 0.55, 1, 1)
@@ -30,9 +30,13 @@ ssao_power = 1.1
 ssao_horizon = 0.16
 ssao_sharpness = 0.85
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_ground"]
-vertices = PackedVector3Array(-16, 0, -16, 16, 0, -16, 16, 0, 16, -16, 0, 16)
-polygons = PackedInt32Array(0, 1, 2, 0, 2, 3)
+[sub_resource type="NavigationMesh" id="NavigationMesh_ground_ring"]
+vertices = PackedVector3Array(-20, 0, -20, -10, 0, -20, -10, 0, 20, -20, 0, 20, 10, 0, -20, 20, 0, -20, 20, 0, 20, 10, 0, 20, -10, 0, -10, 10, 0, -10, 10, 0, 10, -10, 0, 10)
+polygons = [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_43c6p"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_43c6p"]
 
 [node name="World" type="Node3D"]
 script = ExtResource("1_bsf3i")
@@ -40,8 +44,14 @@ script = ExtResource("1_bsf3i")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_m7l81")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
-navigation_mesh = SubResource("NavigationMesh_ground")
+[node name="GroundNav" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_ground_ring")
+
+[node name="Block" parent="GroundNav" instance=ExtResource("3_jte2u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7674505)
+
+[node name="Block2" parent="GroundNav" instance=ExtResource("3_jte2u")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.30860138, 0.74704885, 3.368144)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.7850522, 0.50260943, -0.36204517, 0.4927392, -0.15252328, 0.8567059, 0.37536803, -0.85095274, -0.3673941, -0.2237463, 0, 0)
@@ -55,14 +65,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9433126, 0)
 
 [node name="Group-Environment" type="Node3D" parent="."]
 
-[node name="Block" parent="Group-Environment" instance=ExtResource("3_jte2u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7674505)
-
-[node name="Block2" parent="Group-Environment" instance=ExtResource("3_jte2u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.013144, 1.1138573, 12.902599)
-
 [node name="SlimeEnemy" parent="." instance=ExtResource("9_50bje")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7875121, 0.6, -2.0899906)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7875121, 3.0493178, -2.0899906)
+
+[node name="SlimeEnemy2" parent="." instance=ExtResource("9_50bje")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4720945, 3.0493178, -2.0899906)
 
 [node name="mesh" parent="." instance=ExtResource("8_jsigt")]
 transform = Transform3D(5, 0, 0, 0, 4.8811016, -1.083902, 0, 1.083902, 4.8811016, -3.3410978, 1.5259967, 0.9563209)
+visible = false
+
+[node name="Node3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.118557, 2.5644214)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D"]
+shape = SubResource("SphereShape3D_43c6p")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0049562454, 0, 0.068326116)
+mesh = SubResource("SphereMesh_43c6p")

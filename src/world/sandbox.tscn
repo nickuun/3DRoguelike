@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3 uid="uid://b6hebn4mgqvo0"]
+
+[ext_resource type="PackedScene" uid="uid://di42si0ioh20m" path="res://src/environment/floors/block.tscn" id="1_rtnmk"]
+[ext_resource type="PackedScene" uid="uid://u0cjcdd5prj4" path="res://src/player/player.tscn" id="2_pvrvk"]
+[ext_resource type="PackedScene" uid="uid://ciegc2i61ytu3" path="res://src/enemies/slime/slime_enemy.tscn" id="3_rr1di"]
+[ext_resource type="PackedScene" uid="uid://bbdqmesuw8u5u" path="res://assets/models/temp/slime/slime (1).glb" id="4_pvrvk"]
+[ext_resource type="Script" uid="uid://cpmjcd053gotw" path="res://src/temp/navigation_agent_slime.gd" id="4_rr1di"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_empv4"]
+sky_top_color = Color(0.2, 0.55, 1, 1)
+sky_horizon_color = Color(0.64, 0.82, 1, 1)
+ground_bottom_color = Color(0.18, 0.18, 0.2, 1)
+ground_horizon_color = Color(0.38, 0.44, 0.5, 1)
+
+[sub_resource type="Sky" id="Sky_day"]
+sky_material = SubResource("ProceduralSkyMaterial_empv4")
+
+[sub_resource type="Environment" id="Environment_sycld"]
+background_mode = 2
+sky = SubResource("Sky_day")
+ambient_light_source = 2
+ambient_light_color = Color(0.8827551, 0.72859603, 0.6343802, 1)
+ambient_light_sky_contribution = 0.65
+ambient_light_energy = 0.5
+tonemap_exposure = 1.15
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 0.45
+ssao_power = 1.1
+ssao_horizon = 0.16
+ssao_sharpness = 0.85
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_fpb0j"]
+vertices = PackedVector3Array(-9.5, 0.7907765, 3.2674503, -3, 0.7907765, 3.2674503, -2.75, 0.7907765, 0.76745033, -0.25, 0.7907765, 0.76745033, -0.25, 0.7907765, -7.7325497, -9.5, 0.7907765, -7.7325497, 1.75, 0.7907765, 0.76745033, 9.5, 0.7907765, 0.51745033, 9.5, 0.7907765, -7.7325497, 2.25, 0.7907765, 5.7674503, 0.5, 0.7907765, 6.0174503, 0.75, 0.7907765, 11.26745, 2.25, 0.7907765, 1.0174503, 9.5, 0.7907765, 11.26745, -2, 2.2907765, 1.7674503, -2, 2.2907765, 5.0174503, 1.25, 2.2907765, 5.0174503, 1.25, 2.2907765, 1.7674503, -2.75, 0.7907765, 6.0174503, -9.5, 0.7907765, 11.26745)
+polygons = [PackedInt32Array(0, 2, 1), PackedInt32Array(4, 3, 2), PackedInt32Array(4, 2, 5), PackedInt32Array(5, 2, 0), PackedInt32Array(3, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(7, 4, 8), PackedInt32Array(11, 10, 9), PackedInt32Array(12, 6, 7), PackedInt32Array(9, 12, 7), PackedInt32Array(11, 9, 13), PackedInt32Array(13, 9, 7), PackedInt32Array(17, 16, 14), PackedInt32Array(14, 16, 15), PackedInt32Array(18, 10, 11), PackedInt32Array(0, 1, 18), PackedInt32Array(0, 18, 19), PackedInt32Array(19, 18, 11)]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sycld")
+
+[node name="GroundNav" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_fpb0j")
+
+[node name="Block" parent="GroundNav" instance=ExtResource("1_rtnmk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7674505)
+
+[node name="Block2" parent="GroundNav" instance=ExtResource("1_rtnmk")]
+transform = Transform3D(0.2, 0, 0, 0, 5.36, 0, 0, 0, 0.2, -0.30860138, -0.77922344, 3.368144)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7850522, 0.50260943, -0.36204517, 0.4927392, -0.15252328, 0.8567059, 0.37536803, -0.85095274, -0.3673941, -0.2237463, 0, 0)
+light_energy = 1.707
+light_indirect_energy = 0.45
+shadow_enabled = true
+shadow_blur = 4.0
+
+[node name="Player" parent="." instance=ExtResource("2_pvrvk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9433126, 0)
+
+[node name="Group-Environment" type="Node3D" parent="."]
+
+[node name="SlimeEnemy" parent="." instance=ExtResource("3_rr1di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7875121, 3.0493178, -2.0899906)
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94368815, 0)
+script = ExtResource("4_rr1di")
+
+[node name="slime (1)" parent="CharacterBody3D" instance=ExtResource("4_pvrvk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51142657, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="CharacterBody3D"]

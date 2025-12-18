@@ -6,6 +6,9 @@ class_name BaseEnemy
 @export var nav_desired_distance := 0.3
 @export var nav_target_distance := 0.9
 @export var gravity_scale := 1.0
+@export var flip_180 := false
+@export var separation_radius := 1.25
+@export var separation_strength := 2.2
 
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var visual: Node3D = $Visual
@@ -132,7 +135,27 @@ func face_direction(dir: Vector3, dt: float) -> void:
 	if visual == null or dir.length() <= 0.01:
 		return
 	var target_yaw := atan2(-dir.x, -dir.z)
+	if flip_180:
+		target_yaw += PI
 	visual.rotation.y = lerp_angle(visual.rotation.y, target_yaw, clamp(visual_turn_speed * dt, 0.0, 1.0))
+
+
+func separation_push() -> Vector3:
+	if separation_radius <= 0.0 or separation_strength <= 0.0:
+		return Vector3.ZERO
+
+	var push: Vector3 = Vector3.ZERO
+	for node in get_tree().get_nodes_in_group("enemy"):
+		if node == self or not (node is Node3D):
+			continue
+		var delta: Vector3 = global_position - node.global_position
+		var dist: float = delta.length()
+		if dist <= 0.01 or dist > separation_radius:
+			continue
+		var weight: float = 1.0 - (dist / separation_radius)
+		push += delta.normalized() * weight
+
+	return push * separation_strength
 
 
 func _setup_nav() -> void:
