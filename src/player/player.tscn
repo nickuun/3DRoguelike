@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://u0cjcdd5prj4"]
+[gd_scene load_steps=7 format=3 uid="uid://u0cjcdd5prj4"]
 
 [ext_resource type="Script" uid="uid://bxo8g3srprttv" path="res://src/player/player.gd" id="1_4anbu"]
+[ext_resource type="PackedScene" uid="uid://ct7nw3jawc231" path="res://assets/models/temp/wizard/Animated Wizard.glb" id="3_mf2ua"]
 [ext_resource type="PackedScene" uid="uid://crruydoo6m8vk" path="res://assets/models/temp/Wolf.glb" id="4_244u8"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qnmj6"]
@@ -30,6 +31,7 @@ mesh = SubResource("CapsuleMesh_4anbu")
 
 [node name="Wolf" parent="Visual" instance=ExtResource("4_244u8")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.008162737, -0.64154917, 0.027936801)
+visible = false
 
 [node name="CameraPivot" type="Node3D" parent="."]
 
@@ -39,3 +41,6 @@ spring_length = 3.5
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
 transform = Transform3D(1, 0, 0, 0, 0.98162717, 0.190809, 0, -0.190809, 0.98162717, 0, 1.657, 3.229)
 fov = 97.5
+
+[node name="Root Scene" parent="." instance=ExtResource("3_mf2ua")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.1200265, -0.6801556, -0.011992931)

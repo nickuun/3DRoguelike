@@ -21,6 +21,7 @@ var gravity: float = 9.8
 
 var _states: Dictionary[String, EnemyState] = {}
 var _state: EnemyState = null
+var _ray_params: PhysicsRayQueryParameters3D
 
 
 func define_stats() -> Dictionary:
@@ -40,6 +41,7 @@ func _ready() -> void:
 	stats = define_stats()
 	current_hp = stats.get("max_hp", 10)
 	floor_snap_length = floor_snap_len
+	_ray_params = PhysicsRayQueryParameters3D.new()
 
 	_cache_states()
 	_setup_nav()
@@ -106,6 +108,26 @@ func is_hugging_target() -> bool:
 	if target == null:
 		return false
 	return global_position.distance_to(target.global_position) <= stats.get("hug_distance", 1.0)
+
+
+func has_line_of_sight(to_pos: Vector3) -> bool:
+	if get_world_3d() == null:
+		return true
+	var space_state := get_world_3d().direct_space_state
+	if space_state == null:
+		return true
+
+	var from: Vector3 = global_position + Vector3.UP * 0.3
+	var to: Vector3 = to_pos + Vector3.UP * 0.3
+	_ray_params.from = from
+	_ray_params.to = to
+	_ray_params.exclude = [self]
+	var result := space_state.intersect_ray(_ray_params)
+	if result.is_empty():
+		return true
+	if result.has("collider") and result.collider == target:
+		return true
+	return false
 
 
 func apply_gravity(dt: float) -> void:

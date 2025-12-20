@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://6bwqmf404scd"]
+
+[ext_resource type="Script" uid="uid://drb1k41ho7k4e" path="res://src/enemies/slime/slime_ranged_enemy.gd" id="1_c63qr"]
+[ext_resource type="PackedScene" uid="uid://bbdqmesuw8u5u" path="res://assets/models/temp/slime/slime (1).glb" id="2_hj0c1"]
+[ext_resource type="Script" uid="uid://csvq6jrrhxugg" path="res://src/enemies/base_enemy/enemy_state_idle.gd" id="3_5ywtq"]
+[ext_resource type="Script" uid="uid://ds24dsiluk8ao" path="res://src/enemies/base_enemy/enemy_state_ranged.gd" id="4_rnged"]
+[ext_resource type="PackedScene" uid="uid://cwhybw7kxi2qm" path="res://assets/models/temp/demon/Demon.glb" id="5_pi3u5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_slime"]
+radius = 0.34638673
+height = 0.69277346
+
+[node name="SlimeRangedEnemy" type="CharacterBody3D" groups=["enemy"]]
+script = ExtResource("1_c63qr")
+visual_turn_speed = 9.0
+floor_snap_len = 0.55
+nav_desired_distance = 0.35
+nav_target_distance = 0.85
+flip_180 = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2536133, 0)
+shape = SubResource("CapsuleShape3D_slime")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.35
+target_desired_distance = 0.85
+avoidance_enabled = true
+height = 1.1
+radius = 0.45
+max_neighbors = 8
+
+[node name="States" type="Node" parent="."]
+
+[node name="Idle" type="Node" parent="States"]
+script = ExtResource("3_5ywtq")
+next_state = "ranged"
+
+[node name="Ranged" type="Node" parent="States"]
+script = ExtResource("4_rnged")
+
+[node name="Visual" type="Node3D" parent="."]
+visible = false
+
+[node name="Slime" parent="Visual" instance=ExtResource("2_hj0c1")]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+
+[node name="Root Scene" parent="." instance=ExtResource("5_pi3u5")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.014813364, -0.3074183, 0.010781765)

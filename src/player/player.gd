@@ -16,12 +16,14 @@ extends CharacterBody3D
 @export var dash_speed := 14.0
 @export var dash_duration := 0.18
 @export var dash_cooldown := 0.6
+@export var max_hp := 10.0
 
 @export var visual_yaw_offset_degrees := 180.0 # set to 0 if your model is correct
 
 var dash_time_left := 0.0
 var dash_cooldown_left := 0.0
 var dash_dir := Vector3.ZERO
+var current_hp := 0.0
 
 var yaw := 0.0
 var pitch := 0.0
@@ -100,6 +102,7 @@ func _ready() -> void:
 	pitch = camera_pivot.rotation.x
 	camera_pivot.rotation = Vector3(pitch, yaw, 0.0)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	current_hp = max_hp
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
@@ -212,3 +215,12 @@ func _physics_process(dt: float) -> void:
 		_play_wolf(anim_jump, jump_anim_speed, true)
 		anim_lock_left = _anim_len(anim_jump) / maxf(0.001, jump_anim_speed)
 	was_on_floor = on_floor_now
+
+
+func apply_damage(amount: float) -> void:
+	current_hp = maxf(0.0, current_hp - amount)
+	# TODO: hook up UI/FX later.
+	if current_hp <= 0.0:
+		print("Player defeated")
+	else:
+		print("Player took ", amount, " damage. HP: ", current_hp, "/", max_hp)

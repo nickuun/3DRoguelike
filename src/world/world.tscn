@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://nyeobh6v2gh"]
+[gd_scene load_steps=13 format=3 uid="uid://nyeobh6v2gh"]
 
 [ext_resource type="Script" uid="uid://dtj0qltpqj2pg" path="res://src/world/world.gd" id="1_bsf3i"]
 [ext_resource type="PackedScene" uid="uid://u0cjcdd5prj4" path="res://src/player/player.tscn" id="1_m7l81"]
 [ext_resource type="PackedScene" uid="uid://di42si0ioh20m" path="res://src/environment/floors/block.tscn" id="3_jte2u"]
 [ext_resource type="PackedScene" uid="uid://b4fc6ifrkat5f" path="res://assets/models/temp/tree/mesh.glb" id="8_jsigt"]
 [ext_resource type="PackedScene" uid="uid://ciegc2i61ytu3" path="res://src/enemies/slime/slime_enemy.tscn" id="9_50bje"]
+[ext_resource type="PackedScene" path="res://src/enemies/slime/slime_ranged_enemy.tscn" id="10_rngslime"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_day"]
 sky_top_color = Color(0.2, 0.55, 1, 1)
@@ -70,6 +71,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7875121, 3.0493178, -2.0899
 
 [node name="SlimeEnemy2" parent="." instance=ExtResource("9_50bje")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4720945, 3.0493178, -2.0899906)
+
+[node name="SlimeRangedEnemy" parent="." instance=ExtResource("10_rngslime")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 3.0493178, 5.0)
 
 [node name="mesh" parent="." instance=ExtResource("8_jsigt")]
 transform = Transform3D(5, 0, 0, 0, 4.8811016, -1.083902, 0, 1.083902, 4.8811016, -3.3410978, 1.5259967, 0.9563209)
