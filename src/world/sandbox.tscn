@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://b6hebn4mgqvo0"]
+[gd_scene load_steps=11 format=3 uid="uid://b6hebn4mgqvo0"]
 
 [ext_resource type="PackedScene" uid="uid://di42si0ioh20m" path="res://src/environment/floors/block.tscn" id="1_rtnmk"]
 [ext_resource type="PackedScene" uid="uid://u0cjcdd5prj4" path="res://src/player/player.tscn" id="2_pvrvk"]
 [ext_resource type="PackedScene" uid="uid://ciegc2i61ytu3" path="res://src/enemies/slime/slime_enemy.tscn" id="3_rr1di"]
 [ext_resource type="PackedScene" uid="uid://bbdqmesuw8u5u" path="res://assets/models/temp/slime/slime (1).glb" id="4_pvrvk"]
 [ext_resource type="Script" uid="uid://cpmjcd053gotw" path="res://src/temp/navigation_agent_slime.gd" id="4_rr1di"]
+[ext_resource type="PackedScene" uid="uid://bos1v6bpo010k" path="res://assets/models/temp/environment/free_download_low_poly_nature_pack.glb" id="6_empv4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_empv4"]
 sky_top_color = Color(0.2, 0.55, 1, 1)
@@ -63,8 +64,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9433126, 0)
 [node name="SlimeEnemy" parent="." instance=ExtResource("3_rr1di")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7875121, 3.0493178, -2.0899906)
 
+[node name="SlimeEnemy2" parent="." instance=ExtResource("3_rr1di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1878865, 3.0493178, -2.0899906)
+
+[node name="SlimeEnemy3" parent="." instance=ExtResource("3_rr1di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7875121, 3.0493178, -3.5885787)
+
+[node name="SlimeEnemy4" parent="." instance=ExtResource("3_rr1di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1878865, 3.0493178, -3.5885787)
+
+[node name="SlimeEnemy5" parent="." instance=ExtResource("3_rr1di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2675135, 3.0493178, -2.0899906)
+
+[node name="SlimeEnemy6" parent="." instance=ExtResource("3_rr1di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1328609, 3.0493178, -2.0899906)
+
+[node name="SlimeEnemy7" parent="." instance=ExtResource("3_rr1di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2675135, 3.0493178, -3.5885787)
+
+[node name="SlimeEnemy8" parent="." instance=ExtResource("3_rr1di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1328609, 3.0493178, -3.5885787)
+
 [node name="CharacterBody3D" type="CharacterBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94368815, 0)
+visible = false
 script = ExtResource("4_rr1di")
 
 [node name="slime (1)" parent="CharacterBody3D" instance=ExtResource("4_pvrvk")]
@@ -73,3 +96,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51142657, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="CharacterBody3D"]
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("6_empv4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.132121, 0.42268157, -5.792019)

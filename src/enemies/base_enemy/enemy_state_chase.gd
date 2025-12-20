@@ -14,6 +14,7 @@ func enter(enemy: BaseEnemy) -> void:
 
 func physics_update(enemy: BaseEnemy, dt: float) -> void:
 	enemy.ensure_target()
+	enemy.update_nav_target()
 
 	# If we lost the target, drift to idle.
 	if enemy.has_lost_target():
@@ -28,15 +29,14 @@ func physics_update(enemy: BaseEnemy, dt: float) -> void:
 	enemy.apply_gravity(dt)
 
 	var next_point := enemy.get_next_nav_point()
-	var dir := (next_point - enemy.global_position)
+	var dir := enemy.global_position.direction_to(next_point)
 	dir.y = 0.0
 
 	if dir.length() > 0.05 and not enemy.is_hugging_target():
 		dir = dir.normalized()
 		var separation := enemy.separation_push()
 		if separation.length() > 0.001:
-			var combined := (dir + separation).normalized()
-			dir = combined
+			dir = (dir + separation).normalized()
 		enemy.move_horizontally(dir, dt)
 		enemy.face_direction(dir, dt)
 	else:

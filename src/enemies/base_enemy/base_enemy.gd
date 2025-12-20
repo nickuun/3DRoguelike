@@ -167,6 +167,13 @@ func _setup_nav() -> void:
 	nav_agent.path_desired_distance = nav_desired_distance
 	nav_agent.target_desired_distance = nav_target_distance
 	nav_agent.avoidance_enabled = true
+	# Wait one physics frame so nav is fully registered before we start pathing.
+	call_deferred("_nav_post_setup")
+
+
+func _nav_post_setup() -> void:
+	await get_tree().physics_frame
+	push_path_request(true)
 
 
 func push_path_request(force: bool = false) -> void:
@@ -177,13 +184,18 @@ func push_path_request(force: bool = false) -> void:
 	nav_agent.target_position = target.global_transform.origin
 
 
+func update_nav_target() -> void:
+	ensure_target()
+	if nav_agent == null or target == null:
+		return
+	nav_agent.target_position = target.global_position
+
+
 func get_next_nav_point() -> Vector3:
 	if nav_agent == null:
 		return target.global_position if target != null else global_position
 
-	# If we don't have a path yet or it's finished, go straight to the target.
-	var path := nav_agent.get_current_navigation_path()
-	if path.is_empty() or nav_agent.is_navigation_finished():
+	if nav_agent.is_navigation_finished():
 		return target.global_position if target != null else global_position
 
 	var next: Vector3 = nav_agent.get_next_path_position()
